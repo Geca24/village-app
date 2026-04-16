@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>GramSetu — India Village Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --soil:#2C1810;
+  --soil2:#4A2E1A;
+  --terracotta:#C1440E;
+  --terra2:#E05A1E;
+  --terra3:#F07040;
+  --gold:#D4870A;
+  --gold2:#F0A820;
+  --leaf:#2D5A27;
+  --leaf2:#4A8A3F;
+  --sky:#1A4A6B;
+  --sky2:#2E6B9A;
+  --cream:#FBF5E6;
+  --cream2:#F5EDD4;
+  --cream3:#EDE0C0;
+  --ink:#1A0F05;
+  --ink2:#4A3520;
+  --ink3:#8A7060;
+  --white:#FFFEF8;
+  --border:#D8C8A8;
+  --card:#FFFEF8;
+  --font:'DM Sans',sans-serif;
+  --mono:'DM Mono',monospace;
+  --hindi:'Tiro Devanagari Hindi',serif;
+  --r:14px;
+  --shadow:0 2px 16px rgba(44,24,16,0.10);
+  --shadow-lg:0 8px 40px rgba(44,24,16,0.16);
+}
+html{scroll-behavior:smooth}
+body{background:var(--cream);font-family:var(--font);color:var(--ink);min-height:100vh;overflow-x:hidden}
+
+/* ═══ SCROLLBAR ═══ */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--cream2)}
+::-webkit-scrollbar-thumb{background:var(--terracotta);border-radius:3px}
+
+/* ═══ NAV ═══ */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:64px;background:var(--soil);position:sticky;top:0;z-index:500;box-shadow:0 2px 20px rgba(0,0,0,0.3)}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.nav-emblem{width:40px;height:40px;background:var(--terracotta);border-radius:10px;display:grid;place-items:center;border:2px solid var(--gold);position:relative;overflow:hidden}
+.nav-emblem::after{content:'🏘';font-size:20px}
+.nav-brand{display:flex;flex-direction:column}
+.nav-brand-name{font-size:18px;font-weight:700;color:var(--cream);letter-spacing:-0.3px;font-family:var(--hindi)}
+.nav-brand-sub{font-size:10px;color:var(--gold2);letter-spacing:1.5px;text-transform:uppercase;font-weight:500}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-link{color:rgba(251,245,230,0.7);font-size:13px;font-weight:500;text-decoration:none;padding:7px 14px;border-radius:8px;transition:all .2s;cursor:pointer;border:none;background:none;font-family:var(--font)}
+.nav-link:hover,.nav-link.active{color:var(--cream);background:rgba(255,255,255,0.1)}
+.nav-link.pill{background:var(--terracotta);color:var(--cream);padding:7px 18px;border-radius:100px}
+.nav-link.pill:hover{background:var(--terra2)}
+
+/* ═══ PAGES ═══ */
+.page{display:none;min-height:calc(100vh - 64px)}
+.page.active{display:block;animation:pageFade .3s ease}
+@keyframes pageFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══ HOME HERO ═══ */
+.hero{background:var(--soil);padding:72px 40px 0;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 440px;gap:60px;align-items:end}
+.hero-left{padding-bottom:60px}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(212,135,10,0.15);border:1px solid rgba(212,135,10,0.3);border-radius:100px;padding:6px 16px;font-size:12px;font-weight:600;color:var(--gold2);margin-bottom:24px;letter-spacing:0.5px;font-family:var(--mono)}
+.hero-kicker span{width:7px;height:7px;border-radius:50%;background:var(--gold2);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-size:clamp(34px,4.5vw,58px);font-weight:700;color:var(--cream);line-height:1.08;letter-spacing:-1.5px;margin-bottom:20px;font-family:var(--hindi)}
+.hero h1 .accent{color:var(--terra3)}
+.hero-sub{font-size:16px;color:rgba(251,245,230,0.65);line-height:1.75;max-width:440px;margin-bottom:40px;font-weight:300}
+.hero-stats{display:flex;gap:32px;margin-bottom:40px}
+.hstat .n{font-size:24px;font-weight:700;color:var(--cream);font-family:var(--mono);letter-spacing:-1px}
+.hstat .l{font-size:11px;color:var(--gold2);letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+
+/* hero search card */
+.hero-card{background:var(--cream);border-radius:20px 20px 0 0;padding:32px 28px 40px;box-shadow:0 -4px 40px rgba(0,0,0,0.2);position:relative;bottom:-1px}
+.hc-label{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.hc-label::before{content:'';width:20px;height:2px;background:var(--terracotta);border-radius:1px}
+.search-row{display:flex;gap:10px;margin-bottom:12px}
+.search-wrap{flex:1;position:relative}
+.search-input{width:100%;background:var(--white);border:2px solid var(--border);border-radius:12px;padding:14px 44px 14px 16px;font-family:var(--font);font-size:15px;color:var(--ink);outline:none;transition:all .2s}
+.search-input::placeholder{color:var(--ink3)}
+.search-input:focus{border-color:var(--terracotta);background:var(--white);box-shadow:0 0 0 4px rgba(193,68,14,0.08)}
+.search-ico{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink3);font-size:18px;pointer-events:none}
+.search-btn{background:var(--terracotta);color:#fff;border:none;border-radius:12px;padding:14px 24px;font-family:var(--font);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .2s}
+.search-btn:hover{background:var(--terra2);transform:translateY(-1px)}
+.search-btn:active{transform:scale(0.98)}
+
+/* state filter */
+.state-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.sf-chip{background:var(--cream2);border:1px solid var(--border);border-radius:100px;padding:4px 12px;font-size:12px;font-weight:500;color:var(--ink2);cursor:pointer;transition:all .15s;white-space:nowrap}
+.sf-chip:hover,.sf-chip.active{background:rgba(193,68,14,0.1);border-color:var(--terracotta);color:var(--terracotta)}
+
+/* dropdown */
+.dd{display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--white);border:1.5px solid var(--border);border-radius:14px;box-shadow:var(--shadow-lg);z-index:400;overflow:hidden;max-height:320px;overflow-y:auto}
+.dd.open{display:block;animation:ddIn .15s ease}
+@keyframes ddIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.dd-item{padding:12px 16px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:background .12s;border-bottom:1px solid var(--cream2)}
+.dd-item:last-child{border-bottom:none}
+.dd-item:hover{background:var(--cream)}
+.dd-ico{width:34px;height:34px;border-radius:9px;background:rgba(193,68,14,0.08);display:grid;place-items:center;flex-shrink:0;font-size:16px}
+.dd-main .dd-name{font-size:14px;font-weight:600;color:var(--ink)}
+.dd-main .dd-path{font-size:11px;color:var(--ink3);margin-top:2px}
+.dd-badge{font-family:var(--mono);font-size:10px;color:var(--terracotta);background:rgba(193,68,14,0.08);padding:2px 8px;border-radius:5px;margin-left:auto;flex-shrink:0}
+.dd-source{font-size:10px;padding:1px 7px;border-radius:100px;margin-left:4px;flex-shrink:0}
+.dd-source.user{background:rgba(45,90,39,0.1);color:var(--leaf)}
+.dd-empty{padding:24px;text-align:center;color:var(--ink3);font-size:14px}
+
+/* quick searches */
+.quick-row{display:flex;gap:8px;flex-wrap:wrap}
+.q-tag{background:var(--cream2);border:1px solid var(--cream3);border-radius:100px;padding:5px 14px;font-size:12px;font-weight:500;color:var(--ink2);cursor:pointer;transition:all .15s}
+.q-tag:hover{background:var(--terracotta);color:#fff;border-color:var(--terracotta)}
+
+/* ═══ RESULT SECTION ═══ */
+.result-section{max-width:1100px;margin:0 auto;padding:40px 40px;display:none}
+.result-section.show{display:block;animation:fadeUp .3s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.result-grid{display:grid;grid-template-columns:380px 1fr;gap:24px}
+
+/* hierarchy card */
+.h-card{background:var(--white);border:1.5px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.h-card-top{background:var(--soil);padding:20px 24px;display:flex;align-items:center;justify-content:space-between}
+.h-card-title{font-size:18px;font-weight:700;color:var(--cream);font-family:var(--hindi)}
+.h-card-code{font-family:var(--mono);font-size:11px;color:var(--gold2);background:rgba(255,255,255,0.1);padding:3px 10px;border-radius:6px}
+.hier-body{padding:20px 24px}
+.h-row{display:flex;align-items:center;gap:14px;padding:12px 0;position:relative}
+.h-row:not(:last-child){border-bottom:1px solid var(--cream2)}
+.h-row:not(:last-child)::after{content:'';position:absolute;left:13px;bottom:-12px;width:1px;height:12px;background:var(--cream3)}
+.h-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;border:2px solid var(--white);box-shadow:0 0 0 2px currentColor}
+.h-meta{flex:1}
+.h-level{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ink3);margin-bottom:2px}
+.h-val{font-size:15px;font-weight:600;color:var(--ink)}
+.h-code-pill{font-family:var(--mono);font-size:10px;color:var(--ink3);background:var(--cream2);padding:2px 8px;border-radius:4px}
+.source-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:3px 10px;border-radius:100px;margin:12px 24px 16px}
+.source-badge.official{background:rgba(45,90,39,0.1);color:var(--leaf)}
+.source-badge.user{background:rgba(193,68,14,0.1);color:var(--terracotta)}
+
+/* API response card */
+.api-card{background:#0E1A0E;border:1.5px solid #1A2E1A;border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.api-top{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #1A2E1A;background:#0A1408}
+.api-dots{display:flex;gap:6px}
+.api-dot{width:10px;height:10px;border-radius:50%}
+.api-method{font-family:var(--mono);font-size:11px;font-weight:700;background:rgba(74,138,63,0.2);color:#6ECB60;padding:2px 8px;border-radius:5px;letter-spacing:.5px}
+.api-url{font-family:var(--mono);font-size:11px;color:#4A7A4A;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.api-url b{color:#8ABA8A}
+.api-copy-btn{font-size:11px;background:rgba(255,255,255,0.06);color:#6A9A6A;border:1px solid #1A2E1A;border-radius:5px;padding:3px 10px;cursor:pointer;font-family:var(--font);transition:all .2s}
+.api-copy-btn:hover{background:rgba(255,255,255,0.12);color:#8ABA8A}
+.api-resp-time{font-family:var(--mono);font-size:10px;color:#4A7A4A;margin-left:8px}
+.api-body{padding:18px 20px;font-family:var(--mono);font-size:12.5px;line-height:2.1;color:#4A7A4A}
+.api-body .k{color:#7EC8E3}.api-body .s{color:#A8D8A8}.api-body .n{color:#F0C060}.api-body .b{color:#8ABA8A}.api-body .src{color:#C88ABA}
+.api-actions{padding:0 18px 18px;display:flex;gap:10px}
+.api-action-btn{flex:1;padding:10px;border-radius:10px;font-size:12px;font-weight:600;cursor:pointer;font-family:var(--font);transition:all .2s;border:1px solid #1A2E1A;background:rgba(255,255,255,0.04);color:#6A9A6A}
+.api-action-btn:hover{background:rgba(255,255,255,0.08);color:#8ABA8A}
+
+/* ═══ HISTORY PAGE ═══ */
+.page-wrap{max-width:1100px;margin:0 auto;padding:48px 40px}
+.page-header{margin-bottom:36px}
+.page-header h2{font-size:32px;font-weight:700;letter-spacing:-1px;font-family:var(--hindi);color:var(--soil)}
+.page-header p{font-size:14px;color:var(--ink3);margin-top:6px}
+.empty-state{text-align:center;padding:80px 40px;color:var(--ink3)}
+.empty-state .es-icon{font-size:48px;margin-bottom:16px}
+.empty-state h3{font-size:18px;font-weight:600;color:var(--ink2);margin-bottom:8px}
+.empty-state p{font-size:14px}
+.history-list{display:flex;flex-direction:column;gap:12px}
+.hist-item{background:var(--white);border:1.5px solid var(--border);border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:all .2s}
+.hist-item:hover{border-color:var(--terracotta);transform:translateX(3px)}
+.hist-dot{width:40px;height:40px;border-radius:10px;background:rgba(193,68,14,0.08);display:grid;place-items:center;font-size:18px;flex-shrink:0}
+.hist-info{flex:1}
+.hist-name{font-size:15px;font-weight:600;color:var(--ink)}
+.hist-path{font-size:12px;color:var(--ink3);margin-top:2px}
+.hist-time{font-size:11px;color:var(--ink3);font-family:var(--mono);text-align:right;flex-shrink:0}
+.hist-source{font-size:10px;padding:2px 8px;border-radius:100px;margin-top:4px;display:inline-block}
+.clear-btn{background:none;border:1.5px solid var(--border);border-radius:10px;padding:9px 18px;font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer;font-family:var(--font);transition:all .2s}
+.clear-btn:hover{border-color:var(--terracotta);color:var(--terracotta)}
+
+/* ═══ ADD VILLAGE PAGE ═══ */
+.add-form-card{background:var(--white);border:1.5px solid var(--border);border-radius:20px;padding:36px;max-width:600px;box-shadow:var(--shadow)}
+.form-row{margin-bottom:20px}
+.form-label{display:block;font-size:12px;font-weight:600;letter-spacing:.5px;color:var(--ink2);margin-bottom:8px;text-transform:uppercase}
+.form-input{width:100%;background:var(--cream);border:2px solid var(--border);border-radius:10px;padding:13px 16px;font-family:var(--font);font-size:15px;color:var(--ink);outline:none;transition:all .2s;-webkit-appearance:none}
+.form-input:focus{border-color:var(--terracotta);background:var(--white);box-shadow:0 0 0 4px rgba(193,68,14,0.08)}
+.form-select{width:100%;background:var(--cream);border:2px solid var(--border);border-radius:10px;padding:13px 16px;font-family:var(--font);font-size:15px;color:var(--ink);outline:none;transition:all .2s;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238A7060' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.form-select:focus{border-color:var(--terracotta);background-color:var(--white);box-shadow:0 0 0 4px rgba(193,68,14,0.08)}
+.form-hint{font-size:12px;color:var(--ink3);margin-top:6px}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.submit-btn{width:100%;background:var(--terracotta);color:#fff;border:none;border-radius:12px;padding:16px;font-family:var(--font);font-size:16px;font-weight:700;cursor:pointer;transition:all .2s;letter-spacing:-0.3px;margin-top:8px}
+.submit-btn:hover{background:var(--terra2);transform:translateY(-1px);box-shadow:0 4px 20px rgba(193,68,14,0.3)}
+.submit-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--soil);color:var(--cream);padding:12px 24px;border-radius:100px;font-size:14px;font-weight:500;opacity:0;transition:all .3s;pointer-events:none;z-index:999;border:1px solid var(--gold);white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.error{background:var(--terracotta);border-color:var(--terra2)}
+.toast.success{background:var(--leaf);border-color:var(--leaf2)}
+
+/* ═══ EXPLORE PAGE ═══ */
+.explore-controls{display:flex;gap:12px;margin-bottom:28px;flex-wrap:wrap;align-items:center}
+.exp-select{background:var(--white);border:2px solid var(--border);border-radius:10px;padding:10px 16px;font-family:var(--font);font-size:14px;color:var(--ink);outline:none;min-width:180px;cursor:pointer;transition:border-color .2s;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12'%3E%3Cpath fill='%238A7060' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+.exp-select:focus{border-color:var(--terracotta)}
+.exp-count{font-size:13px;color:var(--ink3);margin-left:auto;font-family:var(--mono)}
+.village-table{width:100%;border-collapse:collapse;background:var(--white);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.village-table th{background:var(--soil);color:var(--cream);font-size:12px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;padding:14px 16px;text-align:left}
+.village-table td{padding:12px 16px;font-size:14px;border-bottom:1px solid var(--cream2);transition:background .12s}
+.village-table tr:last-child td{border-bottom:none}
+.village-table tr:hover td{background:var(--cream);cursor:pointer}
+.village-table .src-tag{font-size:10px;padding:2px 8px;border-radius:100px;font-weight:600}
+.src-official{background:rgba(45,90,39,0.1);color:var(--leaf)}
+.src-user{background:rgba(193,68,14,0.1);color:var(--terracotta)}
+.pagination{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:24px}
+.pg-btn{width:36px;height:36px;border-radius:9px;border:1.5px solid var(--border);background:var(--white);cursor:pointer;font-size:14px;font-weight:600;color:var(--ink2);transition:all .2s;display:grid;place-items:center;font-family:var(--font)}
+.pg-btn:hover:not(:disabled){border-color:var(--terracotta);color:var(--terracotta)}
+.pg-btn.active{background:var(--terracotta);border-color:var(--terracotta);color:#fff}
+.pg-btn:disabled{opacity:.4;cursor:not-allowed}
+.pg-info{font-size:13px;color:var(--ink3);font-family:var(--mono);padding:0 8px}
+
+/* ═══ STATS / ABOUT ═══ */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:40px}
+.stat-card{background:var(--white);border:1.5px solid var(--border);border-radius:16px;padding:24px;text-align:center;box-shadow:var(--shadow);transition:all .2s}
+.stat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.stat-card .sn{font-size:32px;font-weight:700;font-family:var(--mono);letter-spacing:-1px;color:var(--terracotta)}
+.stat-card .sl{font-size:12px;color:var(--ink3);margin-top:4px;font-weight:500;letter-spacing:.5px;text-transform:uppercase}
+.state-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.state-card{background:var(--white);border:1.5px solid var(--border);border-radius:14px;padding:16px 20px;transition:all .2s;cursor:pointer}
+.state-card:hover{border-color:var(--terracotta);transform:translateY(-1px);box-shadow:var(--shadow)}
+.state-name{font-size:14px;font-weight:600;color:var(--ink)}
+.state-meta{font-size:12px;color:var(--ink3);margin-top:4px;font-family:var(--mono)}
+
+/* ═══ DECORATIVE BAND ═══ */
+.banda{height:6px;background:linear-gradient(90deg,var(--terracotta) 0%,var(--gold) 33%,var(--leaf) 66%,var(--sky) 100%);width:100%}
+
+/* ═══ LOADING ═══ */
+.loader{display:inline-block;width:16px;height:16px;border:2px solid rgba(193,68,14,0.2);border-top-color:var(--terracotta);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ═══ FOOTER ═══ */
+footer{background:var(--soil);color:rgba(251,245,230,0.5);text-align:center;padding:28px 40px;font-size:13px;border-top:3px solid var(--gold)}
+footer span{color:var(--gold2)}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr}
+  .result-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .state-grid{grid-template-columns:repeat(2,1fr)}
+  .form-row-2{grid-template-columns:1fr}
+  .nav{padding:0 20px}
+  .hero{padding:48px 20px 0}
+  .page-wrap,.result-section{padding-left:20px;padding-right:20px}
+  .hero-card{padding:24px 20px 32px}
+}
+@media(max-width:600px){
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .state-grid{grid-template-columns:1fr}
+  .hero h1{font-size:32px}
+  .nav-links .nav-link:not(.pill):not([data-mob]){display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="banda"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a class="nav-logo" onclick="showPage('home')">
+    <div class="nav-emblem"></div>
+    <div class="nav-brand">
+      <span class="nav-brand-name">GramSetu</span>
+      <span class="nav-brand-sub">India Village Explorer</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <button class="nav-link active" data-page="home" onclick="showPage('home')">Search</button>
+    <button class="nav-link" data-page="explore" onclick="showPage('explore')">Explore</button>
+    <button class="nav-link" data-page="history" onclick="showPage('history')">History</button>
+    <button class="nav-link" data-page="add" onclick="showPage('add')">+ Add Village</button>
+    <button class="nav-link" data-page="about" data-mob onclick="showPage('about')">About</button>
+  </div>
+</nav>
+
+<!-- ═══ HOME PAGE ═══ -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-kicker"><span></span>LIVE DATA &nbsp;·&nbsp; 4.5 LAKH+ VILLAGES</div>
+        <h1>Discover any <span class="accent">village</span> across Bharat</h1>
+        <p class="hero-sub">Search through 457,000+ official villages across 28 states. Explore complete geographic hierarchy — from village to state — instantly.</p>
+        <div class="hero-stats">
+          <div class="hstat"><div class="n" id="stat-v">—</div><div class="l">Villages</div></div>
+          <div class="hstat"><div class="n" id="stat-s">—</div><div class="l">States</div></div>
+          <div class="hstat"><div class="n" id="stat-d">—</div><div class="l">Districts</div></div>
+          <div class="hstat"><div class="n" id="stat-sd">—</div><div class="l">Sub-Districts</div></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hc-label">Search Villages</div>
+        <div class="search-row">
+          <div class="search-wrap">
+            <input class="search-input" id="search-input" type="text" placeholder="Village, district or state name..." autocomplete="off" oninput="onSearchInput(this.value)" onkeydown="onSearchKey(event)"/>
+            <span class="search-ico">⌕</span>
+            <div class="dd" id="search-dd"></div>
+          </div>
+          <button class="search-btn" onclick="triggerSearch()">Search</button>
+        </div>
+        <div class="state-filter" id="state-chips">
+          <span class="sf-chip active" data-state="" onclick="setStateFilter(this,'')">All States</span>
+        </div>
+        <div class="hc-label" style="margin-top:12px">Quick searches</div>
+        <div class="quick-row">
+          <span class="q-tag" onclick="quickSearch('Lachen')">Lachen, Sikkim</span>
+          <span class="q-tag" onclick="quickSearch('Manibeli')">Manibeli</span>
+          <span class="q-tag" onclick="quickSearch('Shimla')">Shimla</span>
+          <span class="q-tag" onclick="quickSearch('Gangtok')">Gangtok</span>
+          <span class="q-tag" onclick="quickSearch('Cherrapunji')">Cherrapunji</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Result -->
+  <div class="result-section" id="result-section">
+    <div class="result-grid">
+      <div class="h-card" id="h-card">
+        <div class="h-card-top">
+          <div class="h-card-title" id="r-village">—</div>
+          <span class="h-card-code" id="r-code">—</span>
+        </div>
+        <div class="hier-body">
+          <div class="h-row">
+            <div class="h-dot" style="color:var(--terracotta);background:var(--terracotta)"></div>
+            <div class="h-meta"><div class="h-level">Village</div><div class="h-val" id="r-v">—</div></div>
+            <span class="h-code-pill" id="r-vc">—</span>
+          </div>
+          <div class="h-row">
+            <div class="h-dot" style="color:var(--gold);background:var(--gold)"></div>
+            <div class="h-meta"><div class="h-level">Sub-District</div><div class="h-val" id="r-sd">—</div></div>
+            <span class="h-code-pill" id="r-sdc">—</span>
+          </div>
+          <div class="h-row">
+            <div class="h-dot" style="color:var(--leaf2);background:var(--leaf2)"></div>
+            <div class="h-meta"><div class="h-level">District</div><div class="h-val" id="r-d">—</div></div>
+            <span class="h-code-pill" id="r-dc">—</span>
+          </div>
+          <div class="h-row">
+            <div class="h-dot" style="color:var(--sky2);background:var(--sky2)"></div>
+            <div class="h-meta"><div class="h-level">State</div><div class="h-val" id="r-s">—</div></div>
+            <span class="h-code-pill" id="r-sc">—</span>
+          </div>
+        </div>
+        <div id="r-source-badge" class="source-badge official">✓ Official MDDS Data</div>
+      </div>
+
+      <div class="api-card">
+        <div class="api-top">
+          <div class="api-dots">
+            <div class="api-dot" style="background:#E05050"></div>
+            <div class="api-dot" style="background:#E0A050"></div>
+            <div class="api-dot" style="background:#50A050"></div>
+          </div>
+          <span class="api-method">GET</span>
+          <span class="api-url">/api/search?q=<b id="a-q">—</b></span>
+          <button class="api-copy-btn" onclick="copyResult()">Copy JSON</button>
+          <span class="api-resp-time" id="a-time">—ms</span>
+        </div>
+        <div class="api-body" id="api-body">
+          <span class="b">{</span><br>
+          &nbsp;&nbsp;<span class="k">"village"</span>: <span class="s" id="a-v">"—"</span>,<br>
+          &nbsp;&nbsp;<span class="k">"code"</span>: <span class="s" id="a-c">"—"</span>,<br>
+          &nbsp;&nbsp;<span class="k">"subDistrict"</span>: <span class="s" id="a-sd">"—"</span>,<br>
+          &nbsp;&nbsp;<span class="k">"district"</span>: <span class="s" id="a-d">"—"</span>,<br>
+          &nbsp;&nbsp;<span class="k">"state"</span>: <span class="s" id="a-s">"—"</span>,<br>
+          &nbsp;&nbsp;<span class="k">"source"</span>: <span class="src" id="a-src">"official"</span>,<br>
+          &nbsp;&nbsp;<span class="k">"responseMs"</span>: <span class="n" id="a-ms">—</span><br>
+          <span class="b">}</span>
+        </div>
+        <div class="api-actions">
+          <button class="api-action-btn" onclick="searchNearby()">Nearby villages</button>
+          <button class="api-action-btn" onclick="viewInExplore()">View in Explorer</button>
+          <button class="api-action-btn" onclick="shareVillage()">Share link</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ EXPLORE PAGE ═══ -->
+<div id="page-explore" class="page">
+  <div class="page-wrap">
+    <div class="page-header">
+      <h2>🗺 Explore Villages</h2>
+      <p>Browse the full village database — filter by state, district and sub-district</p>
+    </div>
+    <div class="explore-controls">
+      <select class="exp-select" id="exp-state" onchange="loadExpDistricts()">
+        <option value="">All States</option>
+      </select>
+      <select class="exp-select" id="exp-district" onchange="loadExpSubdistricts()">
+        <option value="">All Districts</option>
+      </select>
+      <select class="exp-select" id="exp-subdistrict" onchange="loadExpVillages(1)">
+        <option value="">All Sub-Districts</option>
+      </select>
+      <span class="exp-count" id="exp-count">— villages</span>
+    </div>
+    <table class="village-table">
+      <thead>
+        <tr>
+          <th>Village</th>
+          <th>Sub-District</th>
+          <th>District</th>
+          <th>State</th>
+          <th>Code</th>
+          <th>Source</th>
+        </tr>
+      </thead>
+      <tbody id="exp-tbody">
+        <tr><td colspan="6" style="text-align:center;padding:32px;color:var(--ink3)">Select a state to browse villages</td></tr>
+      </tbody>
+    </table>
+    <div class="pagination" id="exp-pagination"></div>
+  </div>
+</div>
+
+<!-- ═══ HISTORY PAGE ═══ -->
+<div id="page-history" class="page">
+  <div class="page-wrap">
+    <div class="page-header" style="display:flex;align-items:center;justify-content:space-between">
+      <div>
+        <h2>📜 Search History</h2>
+        <p>Your recently searched villages — stored locally in your browser</p>
+      </div>
+      <button class="clear-btn" onclick="clearHistory()">Clear all</button>
+    </div>
+    <div id="history-list"></div>
+  </div>
+</div>
+
+<!-- ═══ ADD VILLAGE PAGE ═══ -->
+<div id="page-add" class="page">
+  <div class="page-wrap">
+    <div class="page-header">
+      <h2>➕ Add a Village</h2>
+      <p>Know a village that's missing from our database? Add it here.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start">
+      <div class="add-form-card">
+        <div class="form-row">
+          <label class="form-label">Village / Area Name *</label>
+          <input class="form-input" id="add-village" type="text" placeholder="e.g. Ramnagar Tanda"/>
+        </div>
+        <div class="form-row-2">
+          <div class="form-row" style="margin-bottom:0">
+            <label class="form-label">State *</label>
+            <select class="form-select" id="add-state" onchange="loadAddDistricts()">
+              <option value="">Select state</option>
+            </select>
+          </div>
+          <div class="form-row" style="margin-bottom:0">
+            <label class="form-label">District *</label>
+            <select class="form-select" id="add-district" onchange="loadAddSubdistricts()">
+              <option value="">Select district</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row" style="margin-top:20px">
+          <label class="form-label">Sub-District / Tehsil</label>
+          <select class="form-select" id="add-subdistrict">
+            <option value="">Select sub-district (optional)</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Note / Reason</label>
+          <input class="form-input" id="add-note" type="text" placeholder="Why is this village missing?"/>
+          <span class="form-hint">e.g. New village established in 2020, previously unmapped area</span>
+        </div>
+        <button class="submit-btn" id="add-submit" onclick="submitVillage()">
+          Submit Village
+        </button>
+      </div>
+      <div>
+        <div style="background:var(--white);border:1.5px solid var(--border);border-radius:16px;padding:24px;margin-bottom:16px">
+          <div style="font-size:13px;font-weight:700;color:var(--soil);margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px">Guidelines</div>
+          <div style="font-size:13px;color:var(--ink2);line-height:1.8">
+            ✓ Only add real villages that exist<br>
+            ✓ Choose the correct state and district<br>
+            ✓ Provide a note explaining why it's missing<br>
+            ✗ Do not add duplicate entries<br>
+            ✗ Do not add fictional or test data
+          </div>
+        </div>
+        <div style="background:rgba(193,68,14,0.06);border:1.5px solid rgba(193,68,14,0.2);border-radius:16px;padding:20px">
+          <div style="font-size:13px;font-weight:700;color:var(--terracotta);margin-bottom:8px">User-added villages</div>
+          <div style="font-size:28px;font-weight:700;font-family:var(--mono);color:var(--terracotta)" id="user-count">0</div>
+          <div style="font-size:12px;color:var(--ink3);margin-top:4px">villages added by the community</div>
+          <button class="clear-btn" style="margin-top:16px;font-size:12px" onclick="showPage('explore')">View all additions →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ABOUT PAGE ═══ -->
+<div id="page-about" class="page">
+  <div class="page-wrap">
+    <div class="page-header">
+      <h2>📊 About & Statistics</h2>
+      <p>Platform overview and live data counts</p>
+    </div>
+    <div class="stats-grid" id="about-stats">
+      <div class="stat-card"><div class="sn" id="as-v">—</div><div class="sl">Total Villages</div></div>
+      <div class="stat-card"><div class="sn" id="as-s">—</div><div class="sl">States</div></div>
+      <div class="stat-card"><div class="sn" id="as-d">—</div><div class="sl">Districts</div></div>
+      <div class="stat-card"><div class="sn" id="as-sd">—</div><div class="sl">Sub-Districts</div></div>
+    </div>
+    <div class="page-header" style="margin-bottom:20px">
+      <h2 style="font-size:22px">States Overview</h2>
+    </div>
+    <div class="state-grid" id="state-grid">
+      <div style="padding:24px;text-align:center;color:var(--ink3)"><span class="loader"></span> Loading...</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong style="color:var(--cream)">GramSetu</strong> — India Village Explorer &nbsp;·&nbsp;
+  Data source: <span>MDDS Official Dataset</span> &nbsp;·&nbsp;
+  <span id="footer-count">—</span> villages indexed
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API = 'http://localhost:3000';
+let currentResult = null;
+let searchTimer = null;
+let stateFilter = '';
+let expPage = 1;
+const HISTORY_KEY = 'gramsetu_history';
+
+// ══ NAVIGATION ══════════════════════════════════════════════════════
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-link[data-page]').forEach(l => l.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  const btn = document.querySelector(`.nav-link[data-page="${page}"]`);
+  if (btn) btn.classList.add('active');
+  if (page === 'history') renderHistory();
+  if (page === 'about')   loadAbout();
+  if (page === 'explore') initExplore();
+  if (page === 'add')     initAdd();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ══ TOAST ═══════════════════════════════════════════════════════════
+function toast(msg, type = '') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + type;
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ══ STATS ════════════════════════════════════════════════════════════
+async function loadStats() {
+  try {
+    const r = await fetch(API + '/api/stats');
+    const d = await r.json();
+    const fmt = n => n >= 1000 ? (n/1000).toFixed(0)+'K+' : n;
+    document.getElementById('stat-v').textContent  = fmt(d.villages);
+    document.getElementById('stat-s').textContent  = d.states;
+    document.getElementById('stat-d').textContent  = d.districts;
+    document.getElementById('stat-sd').textContent = fmt(d.subdistricts);
+    document.getElementById('footer-count').textContent = d.villages.toLocaleString();
+    document.getElementById('user-count').textContent   = d.userAdded;
+  } catch(e) { console.warn('Stats failed - backend offline?', e); }
+}
+
+// ══ SEARCH ═══════════════════════════════════════════════════════════
+function onSearchInput(val) {
+  clearTimeout(searchTimer);
+  if (val.trim().length < 2) {
+    document.getElementById('search-dd').classList.remove('open');
+    return;
+  }
+  searchTimer = setTimeout(() => fetchSuggestions(val), 250);
+}
+
+function onSearchKey(e) {
+  if (e.key === 'Enter') triggerSearch();
+  if (e.key === 'Escape') document.getElementById('search-dd').classList.remove('open');
+}
+
+async function fetchSuggestions(q) {
+  const dd = document.getElementById('search-dd');
+  try {
+    const url = `${API}/api/search?q=${encodeURIComponent(q)}&limit=8${stateFilter ? '&state='+encodeURIComponent(stateFilter) : ''}`;
+    const r = await fetch(url);
+    const data = await r.json();
+    const results = data.results || [];
+    if (!results.length) {
+      dd.innerHTML = `<div class="dd-empty">No villages found for "${q}"</div>`;
+    } else {
+      dd.innerHTML = results.map(v => `
+        <div class="dd-item" onclick="selectVillage(${JSON.stringify(JSON.stringify(v))})">
+          <div class="dd-ico">🏘</div>
+          <div class="dd-main">
+            <div class="dd-name">${highlight(v.village, q)}</div>
+            <div class="dd-path">${v.subdistrict} › ${v.district} › ${v.state}</div>
+          </div>
+          <span class="dd-badge">${v.code}</span>
+          ${v.source === 'user' ? '<span class="dd-source user">+Added</span>' : ''}
+        </div>`).join('');
+    }
+    dd.classList.add('open');
+  } catch(e) {
+    dd.innerHTML = `<div class="dd-empty">⚠ Backend offline — start server on port 3000</div>`;
+    dd.classList.add('open');
+  }
+}
+
+function highlight(text, q) {
+  if (!q) return text;
+  const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+  return text.replace(re, '<mark style="background:rgba(193,68,14,0.2);color:var(--terracotta);border-radius:2px">$1</mark>');
+}
+
+async function triggerSearch() {
+  const q = document.getElementById('search-input').value.trim();
+  if (!q) return;
+  document.getElementById('search-dd').classList.remove('open');
+  try {
+    const t0 = Date.now();
+    const url = `${API}/api/search?q=${encodeURIComponent(q)}&limit=1${stateFilter ? '&state='+encodeURIComponent(stateFilter) : ''}`;
+    const r = await fetch(url);
+    const data = await r.json();
+    if (data.results?.length) showResult(data.results[0], Date.now()-t0);
+    else toast('No village found for "' + q + '"', 'error');
+  } catch(e) { toast('Backend offline — run: node server.js', 'error'); }
+}
+
+function quickSearch(q) {
+  document.getElementById('search-input').value = q;
+  triggerSearch();
+}
+
+function selectVillage(jsonStr) {
+  const v = JSON.parse(jsonStr);
+  document.getElementById('search-input').value = v.village;
+  document.getElementById('search-dd').classList.remove('open');
+  showResult(v, 0);
+}
+
+function showResult(v, ms) {
+  currentResult = v;
+  // hierarchy card
+  document.getElementById('r-village').textContent = v.village;
+  document.getElementById('r-code').textContent    = 'PLCN ' + v.code;
+  document.getElementById('r-v').textContent       = v.village;
+  document.getElementById('r-vc').textContent      = v.code;
+  document.getElementById('r-sd').textContent      = v.subdistrict;
+  document.getElementById('r-sdc').textContent     = v.subcode || '—';
+  document.getElementById('r-d').textContent       = v.district;
+  document.getElementById('r-dc').textContent      = v.distcode || '—';
+  document.getElementById('r-s').textContent       = v.state;
+  document.getElementById('r-sc').textContent      = v.statecode || '—';
+  const sb = document.getElementById('r-source-badge');
+  if (v.source === 'user') {
+    sb.className = 'source-badge user'; sb.textContent = '+ User Added';
+  } else {
+    sb.className = 'source-badge official'; sb.textContent = '✓ Official MDDS Data';
+  }
+  // API preview
+  document.getElementById('a-q').textContent  = encodeURIComponent(v.village.toLowerCase());
+  document.getElementById('a-v').textContent  = `"${v.village}"`;
+  document.getElementById('a-c').textContent  = `"${v.code}"`;
+  document.getElementById('a-sd').textContent = `"${v.subdistrict}"`;
+  document.getElementById('a-d').textContent  = `"${v.district}"`;
+  document.getElementById('a-s').textContent  = `"${v.state}"`;
+  document.getElementById('a-src').textContent= `"${v.source || 'official'}"`;
+  document.getElementById('a-ms').textContent = ms || '< 1';
+  document.getElementById('a-time').textContent = (ms || '< 1') + 'ms';
+  const rs = document.getElementById('result-section');
+  rs.classList.add('show');
+  setTimeout(() => rs.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+  addToHistory(v);
+}
+
+// ══ STATE FILTER CHIPS ══════════════════════════════════════════════
+async function loadStateChips() {
+  try {
+    const r = await fetch(API + '/api/states');
+    const states = await r.json();
+    const container = document.getElementById('state-chips');
+    const topStates = states.slice(0, 7);
+    topStates.forEach(s => {
+      const chip = document.createElement('span');
+      chip.className = 'sf-chip';
+      chip.dataset.state = s.name;
+      chip.textContent = s.name.split(' ').slice(0,2).join(' ');
+      chip.onclick = () => setStateFilter(chip, s.name);
+      container.appendChild(chip);
+    });
+  } catch(e) {}
+}
+
+function setStateFilter(el, state) {
+  stateFilter = state;
+  document.querySelectorAll('.sf-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ══ HISTORY ═══════════════════════════════════════════════════════════
+function getHistory() {
+  try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); } catch(e) { return []; }
+}
+function addToHistory(v) {
+  let h = getHistory().filter(x => x.code !== v.code);
+  h.unshift({ ...v, searchedAt: new Date().toISOString() });
+  if (h.length > 50) h = h.slice(0, 50);
+  localStorage.setItem(HISTORY_KEY, JSON.stringify(h));
+}
+function clearHistory() {
+  localStorage.removeItem(HISTORY_KEY);
+  renderHistory();
+  toast('History cleared');
+}
+function renderHistory() {
+  const h = getHistory();
+  const container = document.getElementById('history-list');
+  if (!h.length) {
+    container.innerHTML = `<div class="empty-state"><div class="es-icon">🔍</div><h3>No searches yet</h3><p>Search for villages on the home page to see your history here</p></div>`;
+    return;
+  }
+  container.innerHTML = `<div class="history-list">${h.map(v => `
+    <div class="hist-item" onclick='selectAndShow(${JSON.stringify(JSON.stringify(v))})'>
+      <div class="hist-dot">🏘</div>
+      <div class="hist-info">
+        <div class="hist-name">${v.village}</div>
+        <div class="hist-path">${v.subdistrict} › ${v.district} › ${v.state}</div>
+        <span class="hist-source ${v.source === 'user' ? 'src-user' : 'src-official'}">${v.source === 'user' ? '+ User Added' : '✓ Official'}</span>
+      </div>
+      <div class="hist-time">${timeAgo(v.searchedAt)}</div>
+    </div>`).join('')}</div>`;
+}
+function selectAndShow(jsonStr) {
+  const v = JSON.parse(jsonStr);
+  showPage('home');
+  setTimeout(() => { document.getElementById('search-input').value = v.village; showResult(v, 0); }, 100);
+}
+function timeAgo(iso) {
+  const d = (Date.now() - new Date(iso)) / 1000;
+  if (d < 60) return 'just now';
+  if (d < 3600) return Math.floor(d/60) + 'm ago';
+  if (d < 86400) return Math.floor(d/3600) + 'h ago';
+  return Math.floor(d/86400) + 'd ago';
+}
+
+// ══ EXPLORE ═══════════════════════════════════════════════════════════
+async function initExplore() {
+  const sel = document.getElementById('exp-state');
+  if (sel.options.length > 1) return;
+  try {
+    const r = await fetch(API + '/api/states');
+    const states = await r.json();
+    states.forEach(s => {
+      const o = document.createElement('option');
+      o.value = s.name; o.textContent = s.name + ' (' + s.villages.toLocaleString() + ')';
+      sel.appendChild(o);
+    });
+  } catch(e) { toast('Backend offline', 'error'); }
+}
+async function loadExpDistricts() {
+  const state = document.getElementById('exp-state').value;
+  const dSel = document.getElementById('exp-district');
+  const sdSel = document.getElementById('exp-subdistrict');
+  dSel.innerHTML = '<option value="">All Districts</option>';
+  sdSel.innerHTML = '<option value="">All Sub-Districts</option>';
+  document.getElementById('exp-tbody').innerHTML = '<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--ink3)">Select a district to load villages</td></tr>';
+  document.getElementById('exp-count').textContent = '— villages';
+  document.getElementById('exp-pagination').innerHTML = '';
+  if (!state) return;
+  try {
+    const r = await fetch(`${API}/api/districts?state=${encodeURIComponent(state)}`);
+    const districts = await r.json();
+    districts.forEach(d => {
+      const o = document.createElement('option');
+      o.value = d.name; o.textContent = d.name + ' (' + d.villages + ')';
+      dSel.appendChild(o);
+    });
+    loadExpVillages(1);
+  } catch(e) {}
+}
+async function loadExpSubdistricts() {
+  const state = document.getElementById('exp-state').value;
+  const district = document.getElementById('exp-district').value;
+  const sdSel = document.getElementById('exp-subdistrict');
+  sdSel.innerHTML = '<option value="">All Sub-Districts</option>';
+  if (district) {
+    try {
+      const r = await fetch(`${API}/api/subdistricts?district=${encodeURIComponent(district)}&state=${encodeURIComponent(state)}`);
+      const subs = await r.json();
+      subs.forEach(s => {
+        const o = document.createElement('option');
+        o.value = s.name; o.textContent = s.name + ' (' + s.villages + ')';
+        sdSel.appendChild(o);
+      });
+    } catch(e) {}
+  }
+  loadExpVillages(1);
+}
+async function loadExpVillages(page) {
+  expPage = page;
+  const state = document.getElementById('exp-state').value;
+  const district = document.getElementById('exp-district').value;
+  const sub = document.getElementById('exp-subdistrict').value;
+  if (!state) return;
+  const tbody = document.getElementById('exp-tbody');
+  tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:24px"><span class="loader"></span> Loading...</td></tr>';
+  try {
+    let url = `${API}/api/villages?page=${page}&limit=30`;
+    if (state)    url += `&state=${encodeURIComponent(state)}`;
+    if (district) url += `&district=${encodeURIComponent(district)}`;
+    if (sub)      url += `&subdistrict=${encodeURIComponent(sub)}`;
+    const r = await fetch(url);
+    const data = await r.json();
+    document.getElementById('exp-count').textContent = data.total.toLocaleString() + ' villages';
+    if (!data.data.length) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--ink3)">No villages found</td></tr>';
+      return;
+    }
+    tbody.innerHTML = data.data.map(v => `
+      <tr onclick='selectAndShow(${JSON.stringify(JSON.stringify(v))})'>
+        <td><strong>${v.village}</strong></td>
+        <td>${v.subdistrict}</td>
+        <td>${v.district}</td>
+        <td>${v.state}</td>
+        <td><span style="font-family:var(--mono);font-size:12px;color:var(--ink3)">${v.code}</span></td>
+        <td><span class="src-tag ${v.source === 'user' ? 'src-user' : 'src-official'}">${v.source === 'user' ? '+ Added' : '✓ Official'}</span></td>
+      </tr>`).join('');
+    renderPagination(data.total, 30, page);
+  } catch(e) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--terracotta)">⚠ Backend offline</td></tr>';
+  }
+}
+function renderPagination(total, perPage, current) {
+  const pages = Math.ceil(total / perPage);
+  if (pages <= 1) { document.getElementById('exp-pagination').innerHTML = ''; return; }
+  const start = Math.max(1, current - 2);
+  const end   = Math.min(pages, current + 2);
+  let html = `<button class="pg-btn" onclick="loadExpVillages(${current-1})" ${current===1?'disabled':''}>‹</button>`;
+  if (start > 1) html += `<button class="pg-btn" onclick="loadExpVillages(1)">1</button><span class="pg-info">…</span>`;
+  for (let p = start; p <= end; p++) html += `<button class="pg-btn ${p===current?'active':''}" onclick="loadExpVillages(${p})">${p}</button>`;
+  if (end < pages) html += `<span class="pg-info">…</span><button class="pg-btn" onclick="loadExpVillages(${pages})">${pages}</button>`;
+  html += `<button class="pg-btn" onclick="loadExpVillages(${current+1})" ${current===pages?'disabled':''}>›</button>`;
+  html += `<span class="pg-info">Page ${current} of ${pages}</span>`;
+  document.getElementById('exp-pagination').innerHTML = html;
+}
+
+// ══ ADD VILLAGE ═══════════════════════════════════════════════════════
+async function initAdd() {
+  const sel = document.getElementById('add-state');
+  if (sel.options.length > 1) return;
+  try {
+    const r = await fetch(API + '/api/states');
+    const states = await r.json();
+    states.forEach(s => {
+      const o = document.createElement('option'); o.value = s.name; o.textContent = s.name; sel.appendChild(o);
+    });
+  } catch(e) {}
+}
+async function loadAddDistricts() {
+  const state = document.getElementById('add-state').value;
+  const dSel = document.getElementById('add-district');
+  dSel.innerHTML = '<option value="">Select district</option>';
+  document.getElementById('add-subdistrict').innerHTML = '<option value="">Select sub-district (optional)</option>';
+  if (!state) return;
+  const r = await fetch(`${API}/api/districts?state=${encodeURIComponent(state)}`);
+  const districts = await r.json();
+  districts.forEach(d => { const o = document.createElement('option'); o.value = d.name; o.textContent = d.name; dSel.appendChild(o); });
+}
+async function loadAddSubdistricts() {
+  const state = document.getElementById('add-state').value;
+  const district = document.getElementById('add-district').value;
+  const sdSel = document.getElementById('add-subdistrict');
+  sdSel.innerHTML = '<option value="">Select sub-district (optional)</option>';
+  if (!district) return;
+  const r = await fetch(`${API}/api/subdistricts?district=${encodeURIComponent(district)}&state=${encodeURIComponent(state)}`);
+  const subs = await r.json();
+  subs.forEach(s => { const o = document.createElement('option'); o.value = s.name; o.textContent = s.name; sdSel.appendChild(o); });
+}
+async function submitVillage() {
+  const village     = document.getElementById('add-village').value.trim();
+  const state       = document.getElementById('add-state').value;
+  const district    = document.getElementById('add-district').value;
+  const subdistrict = document.getElementById('add-subdistrict').value;
+  const note        = document.getElementById('add-note').value.trim();
+  if (!village) { toast('Village name is required', 'error'); return; }
+  if (!state)   { toast('State is required', 'error'); return; }
+  if (!district){ toast('District is required', 'error'); return; }
+  const btn = document.getElementById('add-submit');
+  btn.disabled = true; btn.textContent = 'Submitting...';
+  try {
+    const r = await fetch(`${API}/api/villages/add`, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ village, state, district, subdistrict, note })
+    });
+    const data = await r.json();
+    if (r.status === 201) {
+      toast('✓ Village added successfully!', 'success');
+      document.getElementById('add-village').value = '';
+      document.getElementById('add-note').value = '';
+      loadStats();
+    } else if (r.status === 409) {
+      toast('This village already exists in the database', 'error');
+    } else {
+      toast(data.error || 'Failed to add village', 'error');
+    }
+  } catch(e) { toast('Backend offline — start server on port 3000', 'error'); }
+  btn.disabled = false; btn.textContent = 'Submit Village';
+}
+
+// ══ ABOUT / STATS PAGE ════════════════════════════════════════════════
+async function loadAbout() {
+  try {
+    const r = await fetch(API + '/api/stats');
+    const d = await r.json();
+    document.getElementById('as-v').textContent  = d.villages.toLocaleString();
+    document.getElementById('as-s').textContent  = d.states;
+    document.getElementById('as-d').textContent  = d.districts;
+    document.getElementById('as-sd').textContent = d.subdistricts.toLocaleString();
+    const sr = await fetch(API + '/api/states');
+    const states = await sr.json();
+    document.getElementById('state-grid').innerHTML = states.map(s => `
+      <div class="state-card" onclick="goExplore('${s.name.replace(/'/g,"\\'")}')">
+        <div class="state-name">${s.name}</div>
+        <div class="state-meta">${s.villages.toLocaleString()} villages · ${s.districts} districts</div>
+      </div>`).join('');
+  } catch(e) {
+    document.getElementById('state-grid').innerHTML = '<div style="color:var(--ink3);padding:24px">⚠ Backend offline</div>';
+  }
+}
+function goExplore(state) {
+  showPage('explore');
+  setTimeout(async () => {
+    const sel = document.getElementById('exp-state');
+    sel.value = state;
+    await loadExpDistricts();
+  }, 100);
+}
+
+// ══ API ACTIONS ═══════════════════════════════════════════════════════
+function copyResult() {
+  if (!currentResult) return;
+  const json = JSON.stringify({
+    village: currentResult.village, code: currentResult.code,
+    subDistrict: currentResult.subdistrict, district: currentResult.district,
+    state: currentResult.state, source: currentResult.source || 'official'
+  }, null, 2);
+  navigator.clipboard?.writeText(json);
+  toast('✓ Copied to clipboard');
+}
+function searchNearby() {
+  if (!currentResult) return;
+  document.getElementById('search-input').value = currentResult.district;
+  triggerSearch();
+}
+function viewInExplore() {
+  if (!currentResult) return;
+  showPage('explore');
+  setTimeout(async () => {
+    document.getElementById('exp-state').value = currentResult.state;
+    await loadExpDistricts();
+    document.getElementById('exp-district').value = currentResult.district;
+    await loadExpSubdistricts();
+    document.getElementById('exp-subdistrict').value = currentResult.subdistrict;
+    loadExpVillages(1);
+  }, 100);
+}
+function shareVillage() {
+  if (!currentResult) return;
+  const url = `${location.href.split('?')[0]}?v=${currentResult.code}`;
+  navigator.clipboard?.writeText(url);
+  toast('✓ Share link copied');
+}
+
+// ══ DEEP LINK ═════════════════════════════════════════════════════════
+async function checkDeepLink() {
+  const params = new URLSearchParams(location.search);
+  const code = params.get('v');
+  if (!code) return;
+  try {
+    const r = await fetch(`${API}/api/village/${code}`);
+    if (r.ok) { const v = await r.json(); showResult(v, 0); }
+  } catch(e) {}
+}
+
+// ══ CLOSE DROPDOWN ════════════════════════════════════════════════════
+document.addEventListener('click', e => {
+  if (!e.target.closest('.search-wrap')) {
+    document.getElementById('search-dd').classList.remove('open');
+  }
+});
+
+// ══ BOOT ═════════════════════════════════════════════════════════════
+(async () => {
+  await loadStats();
+  await loadStateChips();
+  await checkDeepLink();
+})();
+</script>
+</body>
+</html>
